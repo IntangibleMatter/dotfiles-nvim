@@ -208,40 +208,40 @@ map("n", "<leader>g[c", function()
 end)
 
 -- Actions
-map("n", "<leader>ghs", gitsigns.stage_hunk)
-map("n", "<leader>ghr", gitsigns.reset_hunk)
+map("n", "<leader>ghs", gitsigns.stage_hunk, { desc = "Stage hunk" })
+map("n", "<leader>ghr", gitsigns.reset_hunk({ desc = "Reset hunk" }))
 
 map("v", "<leader>ghs", function()
 	gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-end)
+end, { desc = "Stage Hunk" })
 
 map("v", "<leader>ghr", function()
 	gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-end)
+end, { desc = "Stage Hunk" })
 
-map("n", "<leader>ghS", gitsigns.stage_buffer)
-map("n", "<leader>ghR", gitsigns.reset_buffer)
-map("n", "<leader>ghp", gitsigns.preview_hunk)
-map("n", "<leader>ghi", gitsigns.preview_hunk_inline)
+map("n", "<leader>ghS", gitsigns.stage_buffer, { desc = "Stage buffer" })
+map("n", "<leader>ghR", gitsigns.reset_buffer, { desc = "Reset buffer" })
+map("n", "<leader>ghp", gitsigns.preview_hunk, { desc = "Preview hunk" })
+map("n", "<leader>ghi", gitsigns.preview_hunk_inline, { desc = "Preview hunk inline" })
 
 map("n", "<leader>ghb", function()
 	gitsigns.blame_line({ full = true })
-end)
+end, { desc = "Git blame" })
 
-map("n", "<leader>ghd", gitsigns.diffthis)
+map("n", "<leader>ghd", gitsigns.diffthis, { desc = "Diff this" })
 
 map("n", "<leader>ghD", function()
 	gitsigns.diffthis("~")
-end)
+end, { desc = "Diff this ~" })
 
 map("n", "<leader>ghQ", function()
 	gitsigns.setqflist("all")
-end)
-map("n", "<leader>ghq", gitsigns.setqflist)
+end, { desc = "Set qf list all" })
+map("n", "<leader>ghq", gitsigns.setqflist, { desc = "Set qf list" })
 
 -- Toggles
-map("n", "<leader>gtb", gitsigns.toggle_current_line_blame)
-map("n", "<leader>gtw", gitsigns.toggle_word_diff)
+map("n", "<leader>gtb", gitsigns.toggle_current_line_blame, { desc = "toggle current line blame" })
+map("n", "<leader>gtw", gitsigns.toggle_word_diff, { desc = "toggle word diff" })
 
 -- Text object
 --map({'o', 'x'}, 'ih', gitsigns.select_hunk)
